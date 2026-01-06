@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropMaster - Pro Image Cropper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"></link>
+</head>
+<body class="flex flex-col">
+
+    <!-- Header -->
+    <header class="h-12 border-b border-gray-800 bg-[#1e1e1e] flex items-center justify-between px-4 z-50">
+        <div class="flex items-center gap-2">
+            <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <h1 class="font-bold tracking-tight text-gray-100">CropMaster</h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <button id="reset-btn" class="text-xs px-3 py-1 text-gray-400 hover:text-white transition-colors">Reset</button>
+            <button id="download-btn" class="text-sm px-4 py-1 bg-emerald-600 hover:bg-emerald-500 rounded text-white font-medium opacity-50 cursor-not-allowed">
+                Save Crop
+            </button>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 flex flex-col p-4 gap-6 overflow-y-auto">
+            
+            <section>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Source</label>
+                <div class="relative group">
+                    <input type="file" id="image-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                    <div class="border-2 border-dashed border-gray-700 group-hover:border-emerald-500 p-4 rounded-lg text-center transition-colors">
+                        <span class="text-sm text-gray-400">Choose Image</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Aspect Ratio</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="preset-btn active" data-ratio="free">Free</button>
+                    <button class="preset-btn" data-ratio="1:1">1:1 Square</button>
+                    <button class="preset-btn" data-ratio="4:3">4:3 Standard</button>
+                    <button class="preset-btn" data-ratio="16:9">16:9 Cinema</button>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Dimensions</label>
+                <div class="bg-black/20 p-3 rounded space-y-2">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">Width:</span>
+                        <span id="crop-w" class="text-emerald-400">0 px</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">Height:</span>
+                        <span id="crop-h" class="text-emerald-400">0 px</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-auto">
+                <div class="bg-emerald-900/10 p-3 rounded-lg border border-emerald-900/30">
+                    <h4 class="text-xs font-bold text-emerald-500 mb-1">How to use</h4>
+                    <p class="text-[11px] text-gray-400 leading-tight">
+                        Drag the box to position. Use corner handles to resize. Click "Save Crop" to download the result.
+                    </p>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Viewport -->
+        <main class="flex-1 relative flex items-center justify-center canvas-container overflow-hidden">
+            <div id="editor-viewport" class="relative transition-opacity duration-300 opacity-0">
+                <canvas id="display-canvas"></canvas>
+                <div id="crop-overlay">
+                    <div class="handle handle-tl" data-handle="tl"></div>
+                    <div class="handle handle-tr" data-handle="tr"></div>
+                    <div class="handle handle-bl" data-handle="bl"></div>
+                    <div class="handle handle-br" data-handle="br"></div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="absolute inset-0 flex flex-col items-center justify-center text-gray-600">
+                <p class="text-lg font-medium">Ready to Crop</p>
+                <p class="text-sm opacity-60">Upload an image to start</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="h-6 bg-[#1e1e1e] border-t border-gray-800 px-4 flex items-center text-[10px] text-gray-500 uppercase tracking-widest">
+        <span id="status">Waiting for image</span>
+        <span class="mx-2">|</span>
+        <span id="orig-size">0 x 0 px</span>
+    </footer>
+    <script src="./main.js"></script>
+</body>
+</html>

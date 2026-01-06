@@ -1,0 +1,68 @@
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.sidebar {
+    background-color: #1e1e1e;
+    border-right: 1px solid #333;
+}
+
+.canvas-container {
+    background-image: linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #111;
+}
+
+#crop-overlay {
+    position: absolute;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
+    cursor: move;
+    display: none;
+}
+
+.handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #3b82f6;
+    border: 2px solid white;
+    border-radius: 2px;
+}
+
+.handle-tl {
+    top: -6px;
+    left: -6px;
+    cursor: nwse-resize;
+}
+.handle-tr {
+    top: -6px;
+    right: -6px;
+    cursor: nesw-resize;
+}
+.handle-bl {
+    bottom: -6px;
+    left: -6px;
+    cursor: nesw-resize;
+}
+.handle-br {
+    bottom: -6px;
+    right: -6px;
+    cursor: nwse-resize;
+}
+
+.preset-btn {
+    @apply px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded text-xs transition-colors border border-transparent;
+}
+.preset-btn.active {
+    @apply border-blue-500 bg-blue-900/30 text-blue-400;
+}
